@@ -1,0 +1,256 @@
+---
+---
+
+<section class="hero container" id="hero-section">
+    <div class="content" id="hero-content">
+        <div class="title-wrapper" id="hero-title">
+            <h1 class="split-line"><span class="line-inner">Hola, soy Juliana!</span></h1>
+            <h1 class="split-line line-two"><span class="line-inner">Diseñadora gráfica con bases en UX/UI y enfoque en experiencias.</span></h1>
+        </div>
+        <div class="metadata">
+            <p class="subtitle hero-meta">
+                Diseñadora gráfica enfocada en crear piezas con intención, donde el concepto se transforma en comunicación clara y conexión real.
+            </p>
+        </div>
+    </div>
+    <div class="image-container" id="hero-image-container">
+        <div class="image-mask" id="hero-image-mask">
+            <img src="/FOTO-PRINCIPAL.jpg" alt="Juliana Osorio" loading="eager" fetchpriority="high" width="800" height="1066" class="hero-img" />
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4rem;
+        position: relative;
+        padding-top: 5rem;
+        contain: layout style;
+    }
+
+    .content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .title-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .split-line {
+        font-size: var(--fluid-h1);
+        margin: 0;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        overflow: hidden;
+        display: block;
+    }
+    
+    .line-two {
+        font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+        margin-top: 0.5rem;
+        color: var(--color-gray);
+        line-height: 1.2;
+    }
+
+    .line-inner {
+        display: block;
+        transform: translateY(110%);
+        opacity: 0;
+    }
+
+    .metadata {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero-meta {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    .subtitle {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        color: var(--color-gray);
+        font-weight: 400;
+        max-width: 480px;
+        line-height: 1.5;
+    }
+
+    .image-container {
+        flex: 1 1 50%;
+        max-width: 550px;
+        display: flex;
+        justify-content: flex-end;
+        perspective: 1000px;
+        z-index: 1;
+    }
+
+    .image-mask {
+        width: 100%;
+        aspect-ratio: 3/4;
+        overflow: hidden;
+        border-radius: 12px;
+        background-color: var(--color-gray-soft);
+        clip-path: inset(100% 0 0 0);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: grayscale(10%) contrast(1.05); /* Soft grayscale instead of 80% */
+        transition: filter 1.2s ease, transform 0.8s var(--ease-expo);
+    }
+
+    .image-mask:hover .hero-img {
+        filter: grayscale(0%);
+        transform: scale(1.05);
+    }
+
+    @media (max-width: 1024px) {
+        .hero {
+            flex-direction: column-reverse; /* Put text below image on mobile for better flow */
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 3rem;
+            padding-top: 7rem;
+            padding-bottom: 5rem;
+        }
+        
+        .content {
+            align-items: center;
+            max-width: 100%;
+        }
+
+        .subtitle {
+            max-width: 100%;
+        }
+
+        .image-container {
+            width: 80%;
+            max-width: 400px;
+            justify-content: center;
+            flex: none;
+        }
+
+        .image-mask {
+            aspect-ratio: 3/4; /* Keep original proportions on mobile too */
+        }
+    }
+
+    @media (max-width: 480px) {
+        .image-container {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    // ScrollTrigger already registered in Layout — no need to re-register
+
+    // ── Cinematic intro: PERF — opacity+transform only (no filter:blur) ──
+    const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.1 });
+
+    tl.to('.line-inner', {
+        y: '0%',
+        opacity: 1,
+        duration: 1.4,
+        stagger: 0.12,
+    })
+    .to('.hero-meta', {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        stagger: 0.15,
+    }, '-=0.9')
+    .to('#hero-image-mask', {
+        clipPath: 'inset(0% 0 0 0)',
+        duration: 1.4,
+        ease: 'power3.inOut',
+    }, '-=1.1');
+
+    // ── Floating image GSAP loop ──
+    gsap.to('.hero-img', {
+        y: -14,
+        duration: 3.5,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+    });
+
+    // ── 3D Mouse Tilt + Parallax ──
+    const hero = document.getElementById('hero-section');
+    const imageContainer = document.getElementById('hero-image-container');
+    const heroContent = document.getElementById('hero-content');
+
+    if (hero && imageContainer && heroContent) {
+        const isMobile = window.matchMedia('(max-width: 1024px)').matches;
+
+        if (!isMobile) {
+            // PERF: use gsap.quickTo for throttled, rAF-batched mouse tracking
+            const setContentX = gsap.quickTo(heroContent, 'x', { duration: 0.8, ease: 'power2.out' });
+            const setContentY = gsap.quickTo(heroContent, 'y', { duration: 0.8, ease: 'power2.out' });
+            const setImgX = gsap.quickTo(imageContainer, 'x', { duration: 0.8, ease: 'power2.out' });
+            const setImgY = gsap.quickTo(imageContainer, 'y', { duration: 0.8, ease: 'power2.out' });
+            const setImgRotY = gsap.quickTo(imageContainer, 'rotateY', { duration: 0.8, ease: 'power2.out' });
+            const setImgRotX = gsap.quickTo(imageContainer, 'rotateX', { duration: 0.8, ease: 'power2.out' });
+
+            gsap.set(imageContainer, { transformPerspective: 900 });
+
+            hero.addEventListener('mousemove', (e: MouseEvent) => {
+                const rect = hero.getBoundingClientRect();
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const dx = (e.clientX - rect.left - cx) / cx;
+                const dy = (e.clientY - rect.top - cy) / cy;
+
+                setContentX(dx * -18);
+                setContentY(dy * -10);
+                setImgX(dx * 22);
+                setImgY(dy * 12);
+                setImgRotY(dx * 10);
+                setImgRotX(dy * -8);
+            }, { passive: true });
+
+            hero.addEventListener('mouseleave', () => {
+                gsap.to(heroContent, { x: 0, y: 0, duration: 1.2, ease: 'power3.out' });
+                gsap.to(imageContainer, {
+                    x: 0, y: 0, rotateX: 0, rotateY: 0,
+                    duration: 1.2, ease: 'power3.out',
+                });
+            });
+        }
+    }
+
+    // ── Scroll: hero fades (PERF: opacity+scale only, no filter:blur) ──
+    gsap.to('#hero-section', {
+        opacity: 0.3,
+        scale: 0.97,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '#hero-section',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.5,
+        }
+    });
+</script>

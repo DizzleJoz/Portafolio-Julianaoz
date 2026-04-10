@@ -1,0 +1,387 @@
+---
+const projects = [
+    { title: "Brand Identity", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/TRA1.jpg" },
+    { title: "Editorial Magazine", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/TRA2.jpg" },
+    { title: "Visual System", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/TRA3.jpg" }
+];
+---
+
+<section class="work container" id="work-section">
+    <h2 class="section-label work-label">Proyecto Destacado</h2>
+    
+    <article class="featured-project" id="featured-project">
+        <div class="featured-content">
+            <h3>Enseñas</h3>
+            <div class="project-tags">
+                <span>Investigación UX</span>
+                <span>Inclusión</span>
+            </div>
+            <p>
+                Aplicación educativa para niños con síndrome de Down basada en lenguaje bimodal (voz + señas). 
+                Proyecto de investigación en diseño centrado en el usuario enfocado en desarrollo del lenguaje y comunicación inclusiva. 
+                Diseño de interfaces y recursos visuales accesibles.
+            </p>
+        </div>
+        <div class="featured-image">
+            <div class="carousel-container featured-mask">
+                <div class="carousel-track">
+                    <img src="/INT-1.jpg" alt="Enseñas 1" loading="lazy" decoding="async" />
+                    <img src="/INT-2.jpg" alt="Enseñas 2" loading="lazy" decoding="async" />
+                    <img src="/INT-3.jpg" alt="Enseñas 3" loading="lazy" decoding="async" />
+                    <img src="/INT-4.jpg" alt="Enseñas 4" loading="lazy" decoding="async" />
+                    <img src="/INT-5.jpg" alt="Enseñas 5" loading="lazy" decoding="async" />
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <h2 class="section-label work-label">Trabajos</h2>
+    <div class="grid" id="work-grid">
+        {projects.map((project) => (
+            <article class="card magnetic-card">
+                <div class="image-wrapper card-mask">
+                    <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="800" height="1000" class="card-img" />
+                </div>
+                <div class="info">
+                    <div class="info-text">
+                        <h4>{project.title}</h4>
+                        <p class="info-subtitle">{project.subtitle}</p>
+                    </div>
+                    <span>{project.category}</span>
+                </div>
+            </article>
+        ))}
+    </div>
+</section>
+
+<style>
+    .work {
+        padding-top: 1.5cm;
+        padding-bottom: 1.5cm;
+        contain: layout style;
+    }
+
+    .section-label {
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-gray);
+        margin-bottom: 4rem;
+        font-family: var(--font-body);
+        font-weight: 500;
+        border-bottom: 1px solid var(--color-gray-soft);
+        padding-bottom: 1rem;
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .featured-project {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        margin: 0 0 4rem 0;
+        align-items: center;
+        background-color: var(--color-gray-soft);
+        border-radius: 12px;
+        padding: clamp(1.5rem, 5vw, 4rem);
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    .featured-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        z-index: 2;
+    }
+
+    .featured-content h3 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-family: var(--font-heading);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .project-tags {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .project-tags span {
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.4rem 1.2rem;
+        border: 1px solid var(--color-text);
+        border-radius: 50px;
+        background-color: var(--color-text);
+        color: var(--color-bg-end);
+    }
+
+    .featured-content p {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        color: var(--color-text);
+        line-height: 1.6;
+        max-width: 450px;
+    }
+
+    .featured-image {
+        position: relative;
+        z-index: 1;
+        padding: 5mm;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    .carousel-container {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 12px;
+        /* overflow visible so images are never clipped */
+        overflow: hidden;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        clip-path: inset(0 100% 0 0);
+        background-color: transparent;
+    }
+
+    .carousel-track {
+        display: flex;
+        width: 500%;
+        animation: slideCarousel 20s infinite ease-in-out;
+    }
+
+    .carousel-track img {
+        width: 20%;
+        /* Let the image dictate its own height — no cropping */
+        height: auto;
+        max-height: 340px;
+        object-fit: contain;
+        display: block;
+        border-radius: 12px;
+    }
+
+    @keyframes slideCarousel {
+        0%, 15% { transform: translateX(0%); }
+        20%, 35% { transform: translateX(-20%); }
+        40%, 55% { transform: translateX(-40%); }
+        60%, 75% { transform: translateX(-60%); }
+        80%, 95% { transform: translateX(-80%); }
+        100% { transform: translateX(0%); }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+        gap: clamp(3rem, 6vw, 5rem) 3rem;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        cursor: none;
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    .card-mask {
+        aspect-ratio: 4/5;
+        clip-path: inset(100% 0 0 0);
+        border-radius: 12px;
+    }
+
+    .image-wrapper {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--color-gray-soft);
+        border-radius: 12px;
+    }
+
+    .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(80%);
+        transition: filter 0.8s ease;
+        transform-origin: center;
+    }
+
+    .card:hover .image-wrapper img,
+    .featured-project:hover .image-wrapper img {
+        filter: grayscale(0%);
+    }
+
+    .info {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
+    .info h4 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        font-family: var(--font-heading);
+        transition: letter-spacing 0.4s var(--ease-expo);
+    }
+
+    .card:hover .info h4 {
+        letter-spacing: 0.04em;
+    }
+
+    .info-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .info-subtitle {
+        font-size: 0.95rem;
+        color: var(--color-gray);
+        font-family: var(--font-body);
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .info span {
+        font-size: 1rem;
+        color: var(--color-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 900px) {
+        .featured-project {
+            grid-template-columns: 1fr;
+            padding: 2rem;
+            gap: 2.5rem;
+            text-align: center;
+        }
+        .featured-content {
+            align-items: center;
+            order: 2;
+        }
+        .project-tags {
+            justify-content: center;
+        }
+        .featured-image {
+            order: 1;
+        }
+        .carousel-container {
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+        .info h4 {
+            font-size: 1.4rem;
+        }
+    }
+</style>
+
+<script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    if (typeof window !== 'undefined') {
+        // ScrollTrigger already registered in Layout
+
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+        // ── Section labels reveal ──
+        gsap.to('.work-label', {
+            y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out',
+            scrollTrigger: { trigger: '.work', start: 'top 85%' }
+        });
+
+        // ── Featured project ──
+        const featuredTL = gsap.timeline({
+            scrollTrigger: {
+                trigger: '#featured-project',
+                start: 'top 75%',
+                toggleActions: 'play none none none'
+            }
+        });
+        featuredTL
+            .to('#featured-project', { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out' })
+            .to('.featured-mask', { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power3.inOut' }, '-=0.8');
+
+        // ── Cards ──
+        gsap.to('.card', {
+            y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power3.out',
+            scrollTrigger: { trigger: '#work-grid', start: 'top 80%' }
+        });
+        gsap.to('.card-mask', {
+            clipPath: 'inset(0% 0 0 0)',
+            duration: 1.4, stagger: 0.15, ease: 'power3.inOut',
+            scrollTrigger: { trigger: '#work-grid', start: 'top 80%' }
+        });
+
+        // ── Magnetic + Skew hover (desktop only) ──
+        if (!isMobile) {
+            const cards = document.querySelectorAll<HTMLElement>('.card');
+            cards.forEach((card) => {
+                const img = card.querySelector<HTMLElement>('.card-img');
+
+                // PERF: gsap.quickTo for rAF-batched mouse tracking
+                const setX = gsap.quickTo(card, 'x', { duration: 0.5, ease: 'power2.out' });
+                const setY = gsap.quickTo(card, 'y', { duration: 0.5, ease: 'power2.out' });
+                const setRotY = gsap.quickTo(card, 'rotateY', { duration: 0.5, ease: 'power2.out' });
+                const setRotX = gsap.quickTo(card, 'rotateX', { duration: 0.5, ease: 'power2.out' });
+
+                gsap.set(card, { transformPerspective: 800 });
+
+                card.addEventListener('mousemove', (e: MouseEvent) => {
+                    const rect = card.getBoundingClientRect();
+                    const dx = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+                    const dy = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+                    setX(dx * 14);
+                    setY(dy * 10);
+                    setRotY(dx * 6);
+                    setRotX(dy * -5);
+
+                    if (img) {
+                        gsap.to(img, { skewY: dx * 2, scale: 1.05, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
+                    }
+                }, { passive: true });
+
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, { x: 0, y: 0, rotateX: 0, rotateY: 0, duration: 0.8, ease: 'elastic.out(1, 0.6)' });
+                    if (img) {
+                        gsap.to(img, { skewY: 0, scale: 1, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+                    }
+                });
+            });
+
+            // ── Featured project 3D tilt ──
+            const featured = document.getElementById('featured-project');
+            if (featured) {
+                const setFeatRotY = gsap.quickTo(featured, 'rotateY', { duration: 0.5, ease: 'power2.out' });
+                const setFeatRotX = gsap.quickTo(featured, 'rotateX', { duration: 0.5, ease: 'power2.out' });
+                gsap.set(featured, { transformPerspective: 1200 });
+
+                featured.addEventListener('mousemove', (e: MouseEvent) => {
+                    const rect = featured.getBoundingClientRect();
+                    const dx = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+                    const dy = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+                    setFeatRotY(dx * 4);
+                    setFeatRotX(dy * -3);
+                }, { passive: true });
+
+                featured.addEventListener('mouseleave', () => {
+                    gsap.to(featured, { rotateX: 0, rotateY: 0, duration: 1, ease: 'elastic.out(1, 0.5)' });
+                });
+            }
+        }
+    }
+</script>

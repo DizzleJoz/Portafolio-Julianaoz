@@ -1,0 +1,286 @@
+---
+---
+
+<!-- Decorative canvas line — full page, behind all content -->
+<canvas id="deco-canvas" class="deco-canvas" aria-hidden="true"></canvas>
+
+<style>
+  .deco-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+  }
+</style>
+
+<script>
+  window.addEventListener('load', () => {
+    const canvas = document.getElementById('deco-canvas') as HTMLCanvasElement | null;
+    if (!canvas) return;
+
+    const ctx       = canvas.getContext('2d')!;
+    const COLOR     = '#ba7b75';
+    const isMobile  = window.matchMedia('(max-width: 768px)').matches;
+    const NUM_PTS   = isMobile ? 40 : 80;   // spine control points
+
+    /* ── State ── */
+    let docW = 0, docH = 0;
+    let scrollY = 0;
+    let scrollProgress = 0;        // 0 → 1
+    let mouseX = -9999, mouseY = -9999;
+
+    /* Each point: { baseX, baseY, dx, dy, pulse } */
+    type Pt = { baseX: number; baseY: number; dx: number; dy: number; pulse: number; pulseDir: number };
+    let pts: Pt[] = [];
+
+    /* Section boundary scroll ratios (populated after layout) */
+    let sectionRatios: number[] = [];
+
+    /* ─────────────────────────────────────────────────
+       1. Build spine: organic hand-drawn waypoints
+    ───────────────────────────────────────────────── */
+    function buildSpine() {
+      pts = [];
+      const cx    = docW / 2;
+      const wave  = docW * (isMobile ? 0.18 : 0.28);
+
+      /* Seeded pseudo-random for stable shape */
+      const rng = (n: number) =>
+        (Math.abs(Math.sin(n * 83.13 + 17.77) * 39847.3) % 1) * 2 - 1;
+
+      for (let i = 0; i < NUM_PTS; i++) {
+        const t      = i / (NUM_PTS - 1);
+        const baseY  = t * docH;
+
+        /* Organic X: sine at two frequencies + noise */
+        const freq1  = Math.sin(t * Math.PI * 5) * wave;
+        const freq2  = Math.sin(t * Math.PI * 11 + 1.2) * wave * 0.35;
+        const noise  = rng(i) * wave * 0.2;
+        const baseX  = cx + freq1 + freq2 + noise;
+
+        /* Occasional exaggerated loop/hook every ~7 points */
+        const hook = (i % 7 === 4) ? rng(i + 0.5) * wave * 0.6 : 0;
+
+        pts.push({
+          baseX : baseX + hook,
+          baseY,
+          dx    : 0,
+          dy    : 0,
+          pulse : 0,
+          pulseDir: 1,
+        });
+      }
+    }
+
+    /* ─────────────────────────────────────────────────
+       2. Detect section boundaries
+    ───────────────────────────────────────────────── */
+    function detectSections() {
+      const sections = document.querySelectorAll('section');
+      sectionRatios = [];
+      sections.forEach(s => {
+        const top = (s as HTMLElement).offsetTop;
+        sectionRatios.push(top / docH);
+      });
+    }
+
+    /* ─────────────────────────────────────────────────
+       3. Resize / init
+    ───────────────────────────────────────────────── */
+    function resize() {
+      docW = document.documentElement.clientWidth;
+      docH = document.documentElement.scrollHeight;
+
+      /* Pixel-perfect on HiDPI */
+      const dpr = window.devicePixelRatio || 1;
+      canvas!.width  = docW  * dpr;
+      canvas!.height = docH  * dpr;
+      canvas!.style.width  = docW  + 'px';
+      canvas!.style.height = docH  + 'px';
+      ctx.scale(dpr, dpr);
+
+      buildSpine();
+      detectSections();
+    }
+
+    /* ─────────────────────────────────────────────────
+       4. Trigger section-entry pulse animations
+    ───────────────────────────────────────────────── */
+    let lastTriggered = -1;
+    function checkSectionTriggers() {
+      for (let si = 0; si < sectionRatios.length; si++) {
+        if (si <= lastTriggered) continue;
+        if (scrollProgress >= sectionRatios[si] - 0.02) {
+          lastTriggered = si;
+          // Apply a pulse to nearby points
+          const targetY = sectionRatios[si] * docH;
+          pts.forEach(p => {
+            const dist = Math.abs(p.baseY - targetY);
+            if (dist < docH * 0.08) {
+              p.pulse = (1 - dist / (docH * 0.08)) * (isMobile ? 12 : 22);
+              p.pulseDir = Math.sign(p.baseX - docW / 2) || 1;
+            }
+          });
+        }
+      }
+    }
+
+    /* ─────────────────────────────────────────────────
+       5. Physics update: cursor repulsion + pulse decay
+    ───────────────────────────────────────────────── */
+    const REPEL_RADIUS = isMobile ? 60  : 100;
+    const REPEL_FORCE  = isMobile ? 18  : 32;
+    const SPRING       = 0.06;
+    const DAMPING      = 0.78;
+
+    function updatePhysics() {
+      pts.forEach(p => {
+        /* Cursor repulsion — convert screen coords to doc coords */
+        const wy = mouseY + scrollY;
+        const dx = p.baseX + p.dx - mouseX;
+        const dy = p.baseY + p.dy - wy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        let fx = 0, fy = 0;
+        if (dist < REPEL_RADIUS && dist > 0.1) {
+          const strength = (1 - dist / REPEL_RADIUS) * REPEL_FORCE;
+          fx = (dx / dist) * strength;
+          fy = (dy / dist) * strength * 0.4;  // gentler vertical push
+        }
+
+        /* Pulse from section trigger */
+        if (p.pulse > 0.1) {
+          fx += p.pulseDir * p.pulse;
+          p.pulse *= 0.88;
+        }
+
+        /* Spring back to base */
+        const ax = fx - p.dx * SPRING;
+        const ay = fy - p.dy * SPRING;
+        p.dx = p.dx * DAMPING + ax;
+        p.dy = p.dy * DAMPING + ay;
+      });
+    }
+
+    /* ─────────────────────────────────────────────────
+       6. Draw: smooth catmull-rom through visible points
+    ───────────────────────────────────────────────── */
+    function catmullSegment(
+      ctx: CanvasRenderingContext2D,
+      p0: Pt, p1: Pt, p2: Pt, p3: Pt
+    ) {
+      const x0 = p0.baseX + p0.dx, y0 = p0.baseY + p0.dy;
+      const x1 = p1.baseX + p1.dx, y1 = p1.baseY + p1.dy;
+      const x2 = p2.baseX + p2.dx, y2 = p2.baseY + p2.dy;
+      const x3 = p3.baseX + p3.dx, y3 = p3.baseY + p3.dy;
+
+      const cp1x = x1 + (x2 - x0) / 6;
+      const cp1y = y1 + (y2 - y0) / 6;
+      const cp2x = x2 - (x3 - x1) / 6;
+      const cp2y = y2 - (y3 - y1) / 6;
+
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x2, y2);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, docW, docH);
+
+      /* How many points are "revealed" so far */
+      const visibleCount = Math.floor(scrollProgress * NUM_PTS);
+      if (visibleCount < 2) return;
+
+      ctx.save();
+      ctx.strokeStyle = COLOR;
+      ctx.lineWidth   = 1.5;
+      ctx.lineCap     = 'round';
+      ctx.lineJoin    = 'round';
+
+      /* Slight overall glow */
+      ctx.shadowColor  = COLOR;
+      ctx.shadowBlur   = 4;
+
+      ctx.beginPath();
+      const p0 = pts[0];
+      ctx.moveTo(p0.baseX + p0.dx, p0.baseY + p0.dy);
+
+      for (let i = 1; i < visibleCount - 1; i++) {
+        const prev  = pts[Math.max(0, i - 1)];
+        const cur   = pts[i];
+        const next  = pts[Math.min(NUM_PTS - 1, i + 1)];
+        const next2 = pts[Math.min(NUM_PTS - 1, i + 2)];
+        catmullSegment(ctx, prev, cur, next, next2);
+      }
+
+      /* Partially drawn last segment (smooth tip) */
+      const lastFull = visibleCount - 1;
+      const frac     = (scrollProgress * NUM_PTS) % 1;
+      if (lastFull < NUM_PTS - 1 && frac > 0) {
+        const a = pts[lastFull];
+        const b = pts[lastFull + 1];
+        const tx = a.baseX + a.dx + (b.baseX + b.dx - a.baseX - a.dx) * frac;
+        const ty = a.baseY + a.dy + (b.baseY + b.dy - a.baseY - a.dy) * frac;
+        ctx.lineTo(tx, ty);
+      }
+
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ─────────────────────────────────────────────────
+       7. RAF loop
+    ───────────────────────────────────────────────── */
+    function tick() {
+      updatePhysics();
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    /* ─────────────────────────────────────────────────
+       8. Event listeners
+    ───────────────────────────────────────────────── */
+    /* Scroll: update progress */
+    const onScroll = () => {
+      scrollY = window.scrollY;
+      const maxScroll = docH - window.innerHeight;
+      scrollProgress  = maxScroll > 0 ? Math.min(1, scrollY / maxScroll) : 0;
+      /* always extend a little so line starts visible */
+      scrollProgress  = 0.04 + scrollProgress * 0.96;
+      checkSectionTriggers();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* Mouse move */
+    if (!isMobile) {
+      document.addEventListener('mousemove', (e: MouseEvent) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      }, { passive: true });
+    } else {
+      /* Touch drag on mobile */
+      document.addEventListener('touchmove', (e: TouchEvent) => {
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', () => {
+        mouseX = -9999;
+        mouseY = -9999;
+      }, { passive: true });
+    }
+
+    /* Resize */
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { resize(); onScroll(); }, 200);
+    });
+
+    /* ── Kick off ── */
+    resize();
+    onScroll();
+    requestAnimationFrame(tick);
+  });
+</script>

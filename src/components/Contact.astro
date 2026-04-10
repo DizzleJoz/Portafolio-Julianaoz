@@ -1,0 +1,209 @@
+---
+import { Instagram, Linkedin, Mail } from 'lucide-astro';
+---
+
+<section class="contact container" id="contact-section">
+    <div class="content">
+
+        <!-- Label de sección -->
+        <h2 class="section-label contact-label">Contacto</h2>
+
+        <!-- Titular dominante -->
+        <p class="contact-headline contact-reveal">
+            Diseño enfocado en comunicar<br />con claridad y estrategia.
+        </p>
+
+        <!-- Correo electrónico -->
+        <a href="mailto:osoriojuliana1106@gmail.com" class="email contact-reveal magnetic-btn" id="email-link">
+            osoriojuliana1106@gmail.com
+        </a>
+
+        <!-- Iconos sociales -->
+        <div class="socials contact-reveal">
+            <a href="mailto:osoriojuliana1106@gmail.com" class="social-link magnetic-btn">
+                <Mail size={22} strokeWidth={1.5} />
+                <span>Email</span>
+            </a>
+            <a href="https://www.instagram.com/inlab.create?igsh=MTkzNWlyNnI4djBhMQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link magnetic-btn">
+                <Instagram size={22} strokeWidth={1.5} />
+                <span>Instagram</span>
+            </a>
+            <a href="https://www.linkedin.com/in/julianaosorio-diseñadoragrafica?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="social-link magnetic-btn">
+                <Linkedin size={22} strokeWidth={1.5} />
+                <span>LinkedIn</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .contact {
+        padding-top: 1.5cm;
+        padding-bottom: 1.5cm;
+        contain: layout style;
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 3rem;
+    }
+
+    /* ── Label de sección ── */
+    .section-label {
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-gray);
+        font-family: var(--font-body);
+        font-weight: 500;
+        margin-bottom: 0;
+        opacity: 0;
+        transform: translateY(20px);
+        border-bottom: 1px solid var(--color-gray-soft);
+        padding-bottom: 1rem;
+        display: inline-block;
+    }
+
+    /* ── Titular dominante ── */
+    .contact-headline {
+        font-size: var(--fluid-h2);
+        font-family: var(--font-heading);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--color-text);
+        margin: 0;
+    }
+
+    /* ── Correo ── */
+    .email {
+        font-size: clamp(1.1rem, 4vw, 1.8rem);
+        font-family: var(--font-body);
+        font-weight: 400;
+        color: var(--color-gray);
+        position: relative;
+        padding-bottom: 0.4rem;
+        display: inline-block;
+        transition: color 0.3s ease, letter-spacing 0.4s var(--ease-expo);
+        word-break: break-all; /* Prevent overflow on very small screens */
+        max-width: 100%;
+    }
+
+    .email::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--color-accent);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.5s var(--ease-expo);
+    }
+
+    .email:hover {
+        color: var(--color-text);
+        letter-spacing: 0.02em;
+    }
+
+    .email:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    /* ── Iconos sociales ── */
+    .socials {
+        display: flex;
+        gap: 3rem;
+    }
+
+    .social-link {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 1.1rem;
+        font-weight: 400;
+        font-family: var(--font-body);
+        color: var(--color-gray);
+        position: relative;
+        padding-bottom: 0.3rem;
+        transition: color 0.3s ease, letter-spacing 0.4s var(--ease-expo);
+    }
+
+    .social-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: var(--color-accent);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.4s var(--ease-expo);
+    }
+
+    .social-link:hover {
+        color: var(--color-text);
+        letter-spacing: 0.04em;
+    }
+
+    .social-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    .contact-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    @media (max-width: 600px) {
+        .socials { flex-direction: column; gap: 1.5rem; }
+    }
+</style>
+
+<script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    if (typeof window !== 'undefined') {
+
+        gsap.to('.contact-label', {
+            y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+            scrollTrigger: { trigger: '#contact-section', start: 'top 80%' }
+        });
+
+        gsap.to('.contact-reveal', {
+            y: 0, opacity: 1, duration: 1, stagger: 0.18, ease: 'power3.out',
+            scrollTrigger: { trigger: '#contact-section', start: 'top 75%' }
+        });
+
+        // ── Magnetic hover ──
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        if (!isMobile) {
+            const magneticEls = document.querySelectorAll<HTMLElement>('.magnetic-btn');
+            magneticEls.forEach((el) => {
+                const setMX = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power2.out' });
+                const setMY = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power2.out' });
+
+                el.addEventListener('mousemove', (e: MouseEvent) => {
+                    const rect = el.getBoundingClientRect();
+                    const dx = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+                    const dy = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+                    setMX(dx * 12);
+                    setMY(dy * 8);
+                }, { passive: true });
+
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.5)' });
+                });
+            });
+        }
+    }
+</script>

@@ -1,0 +1,128 @@
+---
+---
+
+<section class="experience container" id="experience-section">
+    <h2 class="section-label">Experiencia</h2>
+    
+    <div class="exp-item">
+        <div class="exp-header">
+            <h3>Aprendiz / Pasantía en diseño gráfico</h3>
+            <span class="company">Coomeva (2025)</span>
+        </div>
+        <ul class="exp-list">
+            <li>Desarrollo de piezas gráficas impresas y digitales</li>
+            <li>Adaptación de artes finales</li>
+            <li>Preparación de archivos para impresión</li>
+            <li>Organización de recursos gráficos</li>
+            <li>Uso de herramientas de diseño e IA</li>
+        </ul>
+    </div>
+</section>
+
+<style>
+    .experience {
+        padding-top: 1.5cm;
+        padding-bottom: 1.5cm;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .section-label {
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-gray);
+        margin-bottom: 4rem;
+        font-family: var(--font-body);
+        font-weight: 500;
+        border-bottom: 1px solid var(--color-gray-soft);
+        padding-bottom: 1rem;
+        display: inline-block;
+    }
+
+    .exp-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 800px;
+        align-items: flex-start;
+        /* GSAP attr */
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    .exp-header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .exp-header h3 {
+        font-size: var(--fluid-h2);
+        font-family: var(--font-heading);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .company {
+        font-size: 1.4rem;
+        color: var(--color-gray);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .exp-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-left: 0;
+        padding-left: 0;
+        align-items: flex-start;
+    }
+
+    .exp-list li {
+        font-size: 1rem;
+        font-family: var(--font-body);
+        font-weight: 400;
+        line-height: 1;
+        color: #3a2a28;          /* oscuro para contraste sobre el fondo rosa pastel */
+        padding: 0.55rem 1.2rem;
+        border-radius: 50px;     /* pill */
+        display: inline-flex;
+        align-items: center;
+        letter-spacing: 0.01em;
+    }
+
+    /* Escala tonal progresiva: de pálido a más saturado */
+    .exp-list li:nth-child(1) { background-color: #FEE4E1; }
+    .exp-list li:nth-child(2) { background-color: #FDD5D1; }
+    .exp-list li:nth-child(3) { background-color: #FDC6C0; }
+    .exp-list li:nth-child(4) { background-color: #FBB5AD; }
+    .exp-list li:nth-child(5) { background-color: #F9A49B; }
+</style>
+
+<script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    if (typeof window !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to('.exp-item', {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: '#experience-section',
+                start: "top 80%",
+                toggleActions: "play none none none"
+            }
+        });
+    }
+</script>

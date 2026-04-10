@@ -1,0 +1,143 @@
+---
+import '../styles/global.css';
+import DecorativeLine from '../components/DecorativeLine.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Portafolio de Diseño Gráfico - Juliana Osorio" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href="/FAVICON.png" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- Google Fonts: Raleway -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet" />
+
+		<!-- Preload critical hero image -->
+		<link rel="preload" as="image" href="/FOTO-PRINCIPAL.jpg" fetchpriority="high" />
+
+		<title>{title}</title>
+	</head>
+	<body style="position: relative;">
+        <Header />
+        <!-- Decorative organic line (behind all content) -->
+        <DecorativeLine />
+
+        <!-- Scroll Progress Bar -->
+        <div class="scroll-progress" id="scroll-progress"></div>
+
+        <!-- Grain Overlay -->
+        <div class="grain-overlay" aria-hidden="true"></div>
+
+        <!-- Custom Cursor: ring -->
+        <div class="custom-cursor" id="cursor" aria-hidden="true">
+            <span class="cursor-label">VIEW</span>
+        </div>
+
+        <!-- Custom Cursor: trailing dot -->
+        <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+		<slot />
+
+        <script>
+            import Lenis from 'lenis';
+            import gsap from 'gsap';
+            import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            // ─── Detect low-end device ───
+            const isLowEnd = navigator.hardwareConcurrency != null && navigator.hardwareConcurrency <= 2;
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const skipHeavy = isLowEnd || prefersReducedMotion;
+
+            // ─── Lenis smooth scroll (skip on low-end) ───
+            if (!skipHeavy) {
+                const lenis = new Lenis({
+                    duration: 1.4,
+                    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    orientation: 'vertical',
+                    gestureOrientation: 'vertical',
+                    smoothWheel: true,
+                    touchMultiplier: 2,
+                });
+
+                lenis.on('scroll', ScrollTrigger.update);
+
+                gsap.ticker.add((time: number) => {
+                    lenis.raf(time * 1000);
+                });
+                gsap.ticker.lagSmoothing(0);
+            }
+
+            // ─── Scroll Progress Bar (via ScrollTrigger, no scroll listener) ───
+            const progressBar = document.getElementById('scroll-progress');
+            if (progressBar) {
+                ScrollTrigger.create({
+                    trigger: document.documentElement,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    onUpdate: (self) => {
+                        progressBar.style.transform = `scaleX(${self.progress})`;
+                    }
+                });
+            }
+
+            // ─── Dual Cursor System (desktop only, elements hidden via CSS on mobile) ───
+            const cursor = document.getElementById('cursor');
+            const dot = document.getElementById('cursor-dot');
+
+            if (cursor && dot) {
+                const setDotX = gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'none' });
+                const setDotY = gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'none' });
+                const setRingX = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3.out' });
+                const setRingY = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3.out' });
+
+                gsap.set([cursor, dot], { xPercent: -50, yPercent: -50 });
+
+                // PERF: GSAP quickTo already handles rAF internally, no throttle needed
+                document.addEventListener('mousemove', (e) => {
+                    setDotX(e.clientX);
+                    setDotY(e.clientY);
+                    setRingX(e.clientX);
+                    setRingY(e.clientY);
+                }, { passive: true });
+
+                // ─── Cursor States ───
+                const hoverEls = document.querySelectorAll('a, button, .hero-img, .card-img, .carousel-track img, .featured-project');
+                hoverEls.forEach((el) => {
+                    el.addEventListener('mouseenter', () => {
+                        cursor.classList.add('state-hover');
+                        cursor.classList.remove('state-view');
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursor.classList.remove('state-hover', 'state-view');
+                    });
+                });
+
+                const viewEls = document.querySelectorAll('.card');
+                viewEls.forEach((el) => {
+                    el.addEventListener('mouseenter', () => {
+                        cursor.classList.add('state-view');
+                        cursor.classList.remove('state-hover');
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursor.classList.remove('state-view', 'state-hover');
+                    });
+                });
+            }
+        </script>
+	</body>
+</html>
