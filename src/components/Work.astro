@@ -7,8 +7,9 @@ const projects = [
 ---
 
 <section class="work container" id="work-section">
-    <h2 class="section-label work-label">Proyecto Destacado</h2>
+    <h2 class="section-label work-label">Proyectos Destacados</h2>
     
+    <!-- ═══ ENSEÑAS ═══ -->
     <article class="featured-project" id="featured-project">
         <div class="featured-content">
             <h3>Enseñas</h3>
@@ -23,14 +24,91 @@ const projects = [
             </p>
         </div>
         <div class="featured-image">
-            <div class="carousel-container featured-mask">
-                <div class="carousel-track">
-                    <img src="/INT-1.jpg" alt="Enseñas 1" loading="lazy" decoding="async" />
-                    <img src="/INT-2.jpg" alt="Enseñas 2" loading="lazy" decoding="async" />
-                    <img src="/INT-3.jpg" alt="Enseñas 3" loading="lazy" decoding="async" />
-                    <img src="/INT-4.jpg" alt="Enseñas 4" loading="lazy" decoding="async" />
-                    <img src="/INT-5.jpg" alt="Enseñas 5" loading="lazy" decoding="async" />
+            <div class="carousel-wrapper">
+                <button class="carousel-arrow carousel-prev" aria-label="Anterior">&#8249;</button>
+                <div class="carousel-container featured-mask" data-carousel="ensenas">
+                    <div class="carousel-track" data-slides="5">
+                        <img src="/INT-1.jpg" alt="Enseñas 1" loading="lazy" decoding="async" />
+                        <img src="/INT-2.jpg" alt="Enseñas 2" loading="lazy" decoding="async" />
+                        <img src="/INT-3.jpg" alt="Enseñas 3" loading="lazy" decoding="async" />
+                        <img src="/INT-4.jpg" alt="Enseñas 4" loading="lazy" decoding="async" />
+                        <img src="/INT-5.jpg" alt="Enseñas 5" loading="lazy" decoding="async" />
+                    </div>
                 </div>
+                <button class="carousel-arrow carousel-next" aria-label="Siguiente">&#8250;</button>
+            </div>
+        </div>
+    </article>
+
+    <!-- ═══ SMART MATCH ═══ -->
+    <article class="featured-project featured-project-sm" id="featured-project-sm">
+        <div class="featured-content">
+            <h3>Smart Match</h3>
+            <div class="project-tags">
+                <span>Diseño de Contenido</span>
+                <span>Estrategia Visual</span>
+            </div>
+            <p>
+                Diseño de campaña visual para Smart Match, app de matching inteligente entre candidatos y empresas. 
+                Creación de piezas de contenido con storytelling visual, datos de impacto y presentación de producto 
+                orientadas a redes sociales.
+            </p>
+            <a href="https://smatch1.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-cta magnetic-btn">
+                Ver proyecto →
+            </a>
+        </div>
+        <div class="featured-image">
+            <div class="carousel-wrapper">
+                <button class="carousel-arrow carousel-prev" aria-label="Anterior">&#8249;</button>
+                <div class="carousel-container featured-mask featured-mask-sm" data-carousel="smartmatch">
+                    <div class="carousel-track carousel-track-sm" data-slides="8">
+                        <img src="/SMART MATCH/POST-1.jpg" alt="Smart Match – Problema" loading="lazy" decoding="async" />
+                        <img src="/SMART MATCH/POST-2.jpg" alt="Smart Match – Datos" loading="lazy" decoding="async" />
+                        <img src="/SMART MATCH/POST-3.jpg" alt="Smart Match – Solución" loading="lazy" decoding="async" />
+                        <img src="/SMART MATCH/POST-4.jpg" alt="Smart Match – Producto" loading="lazy" decoding="async" />
+                        <img src="/SMART MATCH/POST-5.jpg" alt="Smart Match – Funcionalidad" loading="lazy" decoding="async" />
+                        <img src="/SMART MATCH/POST-6.jpg" alt="Smart Match – Proceso" loading="lazy" decoding="async" />
+                        <img src="/SMART MATCH/POST-7.jpg" alt="Smart Match – Beneficios" loading="lazy" decoding="async" />
+                        <img src="/SMART MATCH/POST-8.jpg" alt="Smart Match – Cierre" loading="lazy" decoding="async" />
+                    </div>
+                </div>
+                <button class="carousel-arrow carousel-next" aria-label="Siguiente">&#8250;</button>
+            </div>
+        </div>
+    </article>
+
+    <!-- ═══ KIDEX ═══ -->
+    <article class="featured-project featured-project-kidex" id="featured-project-kidex">
+        <div class="featured-content">
+            <h3>Kidex</h3>
+            <div class="project-tags">
+                <span>Diseño UX/UI</span>
+                <span>Ciberseguridad</span>
+            </div>
+            <p>
+                App gamificada de ciberseguridad infantil con sistema de autenticación 2FA. 
+                Diseño de interfaces lúdicas y accesibles que enseñan a los niños a protegerse en línea 
+                mientras los padres mantienen el control con verificación en dos pasos.
+            </p>
+        </div>
+        <div class="featured-image">
+            <div class="carousel-wrapper">
+                <button class="carousel-arrow carousel-prev" aria-label="Anterior">&#8249;</button>
+                <div class="carousel-container featured-mask featured-mask-kidex" data-carousel="kidex">
+                    <div class="carousel-track carousel-track-kidex" data-slides="10">
+                        <img src="/KIDEX/KIDEX-1.jpg" alt="Kidex 1" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-2.jpg" alt="Kidex 2" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-3.jpg" alt="Kidex 3" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-4.jpg" alt="Kidex 4" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-5.jpg" alt="Kidex 5" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-6.jpg" alt="Kidex 6" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-7.jpg" alt="Kidex 7" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-8.jpg" alt="Kidex 8" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-9.jpg" alt="Kidex 9" loading="lazy" decoding="async" />
+                        <img src="/KIDEX/KIDEX-10.jpg" alt="Kidex 10" loading="lazy" decoding="async" />
+                    </div>
+                </div>
+                <button class="carousel-arrow carousel-next" aria-label="Siguiente">&#8250;</button>
             </div>
         </div>
     </article>
@@ -128,6 +206,27 @@ const projects = [
         max-width: 450px;
     }
 
+    .project-cta {
+        display: inline-block;
+        font-size: 0.95rem;
+        font-family: var(--font-body);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 0.7rem 2rem;
+        border: 1px solid var(--color-text);
+        border-radius: 50px;
+        color: var(--color-text);
+        background-color: transparent;
+        transition: background-color 0.4s ease, color 0.4s ease;
+        width: fit-content;
+    }
+
+    .project-cta:hover {
+        background-color: var(--color-text);
+        color: var(--color-bg-end);
+    }
+
     .featured-image {
         position: relative;
         z-index: 1;
@@ -139,11 +238,45 @@ const projects = [
         box-sizing: border-box;
     }
 
+    /* ─── Carousel Wrapper with Arrows ─── */
+    .carousel-wrapper {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .carousel-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--color-text);
+        background: transparent;
+        color: var(--color-text);
+        font-size: 1.4rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        flex-shrink: 0;
+        z-index: 5;
+        padding: 0;
+    }
+
+    .carousel-arrow:hover {
+        background-color: var(--color-text);
+        color: var(--color-bg-end);
+        transform: scale(1.1);
+    }
+
     .carousel-container {
         width: 100%;
         max-width: 420px;
         border-radius: 12px;
-        /* overflow visible so images are never clipped */
         overflow: hidden;
         box-shadow: 0 15px 30px rgba(0,0,0,0.08);
         clip-path: inset(0 100% 0 0);
@@ -152,27 +285,17 @@ const projects = [
 
     .carousel-track {
         display: flex;
-        width: 500%;
-        animation: slideCarousel 20s infinite ease-in-out;
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
     .carousel-track img {
-        width: 20%;
-        /* Let the image dictate its own height — no cropping */
+        width: 100%;
+        flex-shrink: 0;
         height: auto;
         max-height: 340px;
         object-fit: contain;
         display: block;
         border-radius: 12px;
-    }
-
-    @keyframes slideCarousel {
-        0%, 15% { transform: translateX(0%); }
-        20%, 35% { transform: translateX(-20%); }
-        40%, 55% { transform: translateX(-40%); }
-        60%, 75% { transform: translateX(-60%); }
-        80%, 95% { transform: translateX(-80%); }
-        100% { transform: translateX(0%); }
     }
 
     .grid {
@@ -278,12 +401,73 @@ const projects = [
         }
     }
 
+    /* ─── Smart Match overrides ─── */
+    .featured-project-sm {
+        margin-top: 2rem;
+    }
+
+    .featured-project-sm .carousel-container {
+        max-width: 100%;
+    }
+
+    .featured-project-sm .featured-image {
+        padding: 0;
+    }
+
+    .carousel-track-sm img {
+        object-fit: contain;
+    }
+
+    /* Per-slide background colors — Smart Match */
+    .carousel-track-sm img:nth-child(1) { background-color: #010146; }
+    .carousel-track-sm img:nth-child(2) { background-color: #FE8204; }
+    .carousel-track-sm img:nth-child(3) { background-color: #EFECE4; }
+    .carousel-track-sm img:nth-child(4) { background-color: #010146; }
+    .carousel-track-sm img:nth-child(5) { background-color: #FE8204; }
+    .carousel-track-sm img:nth-child(6) { background-color: #EFECE4; }
+    .carousel-track-sm img:nth-child(7) { background-color: #010146; }
+    .carousel-track-sm img:nth-child(8) { background-color: #FE8204; }
+
+    /* ─── Kidex overrides ─── */
+    .featured-project-kidex {
+        margin-top: 2rem;
+    }
+
+    .featured-project-kidex .carousel-container {
+        max-width: 100%;
+    }
+
+    .featured-project-kidex .featured-image {
+        padding: 0;
+    }
+
+    .carousel-track-kidex img {
+        object-fit: contain;
+    }
+
+    /* Per-slide background colors — Kidex */
+    .carousel-track-kidex img:nth-child(1)  { background-color: #F5B731; }
+    .carousel-track-kidex img:nth-child(2)  { background-color: #1A2E0A; }
+    .carousel-track-kidex img:nth-child(3)  { background-color: #F48FB1; }
+    .carousel-track-kidex img:nth-child(4)  { background-color: #E86C1D; }
+    .carousel-track-kidex img:nth-child(5)  { background-color: #F5C963; }
+    .carousel-track-kidex img:nth-child(6)  { background-color: #F5C963; }
+    .carousel-track-kidex img:nth-child(7)  { background-color: #3CC8B4; }
+    .carousel-track-kidex img:nth-child(8)  { background-color: #A4C639; }
+    .carousel-track-kidex img:nth-child(9)  { background-color: #1A2E0A; }
+    .carousel-track-kidex img:nth-child(10) { background-color: #3CC8B4; }
+
     @media (max-width: 480px) {
         .grid {
             grid-template-columns: 1fr;
         }
         .info h4 {
             font-size: 1.4rem;
+        }
+        .carousel-arrow {
+            width: 30px;
+            height: 30px;
+            font-size: 1.1rem;
         }
     }
 </style>
@@ -297,13 +481,67 @@ const projects = [
 
         const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
+        // ══════════════════════════════════════
+        // ── Carousel Controller (all carousels)
+        // ══════════════════════════════════════
+        document.querySelectorAll<HTMLElement>('.carousel-wrapper').forEach((wrapper) => {
+            const container = wrapper.querySelector<HTMLElement>('.carousel-container');
+            const track = wrapper.querySelector<HTMLElement>('.carousel-track');
+            const prevBtn = wrapper.querySelector<HTMLElement>('.carousel-prev');
+            const nextBtn = wrapper.querySelector<HTMLElement>('.carousel-next');
+            if (!container || !track || !prevBtn || !nextBtn) return;
+
+            const slides = track.querySelectorAll('img');
+            const totalSlides = slides.length;
+            let currentIndex = 0;
+            let autoplayInterval: ReturnType<typeof setInterval> | null = null;
+
+            function goToSlide(index: number) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                currentIndex = index;
+                const pct = -(currentIndex * 100);
+                track!.style.transform = `translateX(${pct}%)`;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                goToSlide(currentIndex - 1);
+                resetAutoplay();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                goToSlide(currentIndex + 1);
+                resetAutoplay();
+            });
+
+            // Autoplay
+            function startAutoplay() {
+                autoplayInterval = setInterval(() => goToSlide(currentIndex + 1), 4000);
+            }
+
+            function resetAutoplay() {
+                if (autoplayInterval) clearInterval(autoplayInterval);
+                startAutoplay();
+            }
+
+            // Pause on hover
+            wrapper.addEventListener('mouseenter', () => {
+                if (autoplayInterval) clearInterval(autoplayInterval);
+            });
+            wrapper.addEventListener('mouseleave', () => {
+                startAutoplay();
+            });
+
+            startAutoplay();
+        });
+
         // ── Section labels reveal ──
         gsap.to('.work-label', {
             y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out',
             scrollTrigger: { trigger: '.work', start: 'top 85%' }
         });
 
-        // ── Featured project ──
+        // ── Featured project: Enseñas ──
         const featuredTL = gsap.timeline({
             scrollTrigger: {
                 trigger: '#featured-project',
@@ -313,7 +551,31 @@ const projects = [
         });
         featuredTL
             .to('#featured-project', { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out' })
-            .to('.featured-mask', { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power3.inOut' }, '-=0.8');
+            .to('#featured-project .featured-mask', { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power3.inOut' }, '-=0.8');
+
+        // ── Featured project: Smart Match ──
+        const featuredSmTL = gsap.timeline({
+            scrollTrigger: {
+                trigger: '#featured-project-sm',
+                start: 'top 75%',
+                toggleActions: 'play none none none'
+            }
+        });
+        featuredSmTL
+            .to('#featured-project-sm', { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out' })
+            .to('.featured-mask-sm', { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power3.inOut' }, '-=0.8');
+
+        // ── Featured project: Kidex ──
+        const featuredKidexTL = gsap.timeline({
+            scrollTrigger: {
+                trigger: '#featured-project-kidex',
+                start: 'top 75%',
+                toggleActions: 'play none none none'
+            }
+        });
+        featuredKidexTL
+            .to('#featured-project-kidex', { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out' })
+            .to('.featured-mask-kidex', { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power3.inOut' }, '-=0.8');
 
         // ── Cards ──
         gsap.to('.card', {
@@ -363,25 +625,26 @@ const projects = [
                 });
             });
 
-            // ── Featured project 3D tilt ──
-            const featured = document.getElementById('featured-project');
-            if (featured) {
-                const setFeatRotY = gsap.quickTo(featured, 'rotateY', { duration: 0.5, ease: 'power2.out' });
-                const setFeatRotX = gsap.quickTo(featured, 'rotateX', { duration: 0.5, ease: 'power2.out' });
-                gsap.set(featured, { transformPerspective: 1200 });
+            // ── 3D tilt for all featured projects ──
+            ['featured-project', 'featured-project-sm', 'featured-project-kidex'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const setRotY = gsap.quickTo(el, 'rotateY', { duration: 0.5, ease: 'power2.out' });
+                const setRotX = gsap.quickTo(el, 'rotateX', { duration: 0.5, ease: 'power2.out' });
+                gsap.set(el, { transformPerspective: 1200 });
 
-                featured.addEventListener('mousemove', (e: MouseEvent) => {
-                    const rect = featured.getBoundingClientRect();
+                el.addEventListener('mousemove', (e: MouseEvent) => {
+                    const rect = el.getBoundingClientRect();
                     const dx = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
                     const dy = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-                    setFeatRotY(dx * 4);
-                    setFeatRotX(dy * -3);
+                    setRotY(dx * 4);
+                    setRotX(dy * -3);
                 }, { passive: true });
 
-                featured.addEventListener('mouseleave', () => {
-                    gsap.to(featured, { rotateX: 0, rotateY: 0, duration: 1, ease: 'elastic.out(1, 0.5)' });
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(el, { rotateX: 0, rotateY: 0, duration: 1, ease: 'elastic.out(1, 0.5)' });
                 });
-            }
+            });
         }
     }
 </script>
