@@ -2,7 +2,8 @@
 const projects = [
     { title: "Brand Identity", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/TRA1.jpg" },
     { title: "Editorial Magazine", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/TRA2.jpg" },
-    { title: "Visual System", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/TRA3.jpg" }
+    { title: "Visual System", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/TRA3.jpg" },
+    { title: "Mujeres Colombianas", subtitle: "Diseño de contenido", category: "Redes sociales", image: "/MUJERES-COLOMBIANAS.jpg", link: "https://www.instagram.com/p/DaNzQ0oETMi/?img_index=1" }
 ];
 ---
 
@@ -90,6 +91,9 @@ const projects = [
                 Diseño de interfaces lúdicas y accesibles que enseñan a los niños a protegerse en línea 
                 mientras los padres mantienen el control con verificación en dos pasos.
             </p>
+            <a href="https://kidex-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-cta magnetic-btn">
+                Ver proyecto →
+            </a>
         </div>
         <div class="featured-image">
             <div class="carousel-wrapper">
@@ -117,16 +121,33 @@ const projects = [
     <div class="grid" id="work-grid">
         {projects.map((project) => (
             <article class="card magnetic-card">
-                <div class="image-wrapper card-mask">
-                    <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="800" height="1000" class="card-img" />
-                </div>
-                <div class="info">
-                    <div class="info-text">
-                        <h4>{project.title}</h4>
-                        <p class="info-subtitle">{project.subtitle}</p>
-                    </div>
-                    <span>{project.category}</span>
-                </div>
+                {project.link ? (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" class="card-link">
+                        <div class="image-wrapper card-mask">
+                            <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="800" height="1000" class="card-img" />
+                        </div>
+                        <div class="info">
+                            <div class="info-text">
+                                <h4>{project.title}</h4>
+                                <p class="info-subtitle">{project.subtitle}</p>
+                            </div>
+                            <span>{project.category}</span>
+                        </div>
+                    </a>
+                ) : (
+                    <>
+                        <div class="image-wrapper card-mask">
+                            <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="800" height="1000" class="card-img" />
+                        </div>
+                        <div class="info">
+                            <div class="info-text">
+                                <h4>{project.title}</h4>
+                                <p class="info-subtitle">{project.subtitle}</p>
+                            </div>
+                            <span>{project.category}</span>
+                        </div>
+                    </>
+                )}
             </article>
         ))}
     </div>
@@ -311,6 +332,14 @@ const projects = [
         cursor: none;
         opacity: 0;
         transform: translateY(50px);
+    }
+
+    .card-link {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-decoration: none;
+        color: inherit;
     }
 
     .card-mask {
